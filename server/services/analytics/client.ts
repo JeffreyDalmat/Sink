@@ -7,6 +7,22 @@ import { getDevAnalyticsCredentials } from '../../config/runtime'
 import { getCloudflareEnv } from '../../utils/bindings'
 import { compileAnalyticsQuery } from './sql'
 
+export function queryAnalyticsBinding<Row extends Record<string, unknown>>(
+  binding: NonNullable<Cloudflare.Env['ANALYTICS_SQL']>,
+  request: AnalyticsSQLQuery,
+) {
+  return retry(() => binding.query<Row>(request), {
+    retries: 1,
+    delay: 100,
+    shouldRetry: (error, attempt) =>
+      attempt === 0 &&
+      typeof error === 'object' &&
+      error !== null &&
+      'retryable' in error &&
+      error.retryable === true,
+  })
+}
+
 export async function executeAnalyticsQuery<Row extends Record<string, unknown>>(
   event: H3Event,
   query: Compilable<Row>,
@@ -34,16 +50,7 @@ export async function executeAnalyticsQuery<Row extends Record<string, unknown>>
       if (!response.ok) throw new Error('Analytics SQL request failed')
       return await response.json<AnalyticsSQLResult<Row>>()
     }
-    return await retry(() => binding.query<Row>(request), {
-      retries: 1,
-      delay: 100,
-      shouldRetry: (error, attempt) =>
-        attempt === 0 &&
-        typeof error === 'object' &&
-        error !== null &&
-        'retryable' in error &&
-        error.retryable === true,
-    })
+    return await queryAnalyticsBinding<Row>(binding, request)
   } catch (error) {
     // Binding errors can echo private filter values in error messages.
     const metadata =

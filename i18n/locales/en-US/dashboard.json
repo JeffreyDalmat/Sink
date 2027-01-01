@@ -110,6 +110,25 @@
       "last_6h": "Last 6 hours",
       "last_12h": "Last 12 hours",
       "last_24h": "Last 24 hours"
+    },
+    "reports": {
+      "clicks": "Clicks",
+      "bookings": "Bookings",
+      "rate": "Booking rate",
+      "by_link": "Results by link",
+      "direct": "Without a short link",
+      "last_12m": "Last 12 months",
+      "all_time": "All time",
+      "connect": "Connect Cal.com",
+      "connect_description": "Cal.com notifies Sink of each booking, so you can see which link it came from.",
+      "step_open": "In Cal.com, open Settings, then Webhooks, and create a webhook.",
+      "step_paste": "Paste the address and the secret below.",
+      "step_events": "Select Booking created, Booking rescheduled, and Booking cancelled, then save.",
+      "url": "Subscriber URL",
+      "secret": "Secret",
+      "copy": "Copy",
+      "copy_failed": "Failed to copy",
+      "note": "Days are in UTC. Bots and cancelled bookings are not counted."
     }
   }
 }

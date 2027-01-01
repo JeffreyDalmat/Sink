@@ -27,6 +27,7 @@
   "nav": {
     "links": "連結",
     "analysis": "分析",
+    "reports": "報告",
     "realtime": "即時",
     "check": "檢查",
     "migrate": "匯入/匯出"

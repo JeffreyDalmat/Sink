@@ -110,6 +110,25 @@
       "last_6h": "6 jam terakhir",
       "last_12h": "12 jam terakhir",
       "last_24h": "24 jam terakhir"
+    },
+    "reports": {
+      "clicks": "Klik",
+      "bookings": "Pemesanan",
+      "rate": "Tingkat pemesanan",
+      "by_link": "Hasil per tautan",
+      "direct": "Tanpa tautan pendek",
+      "last_12m": "12 bulan terakhir",
+      "all_time": "Sepanjang waktu",
+      "connect": "Hubungkan Cal.com",
+      "connect_description": "Cal.com memberi tahu Sink setiap ada pemesanan, sehingga Anda tahu asal tautannya.",
+      "step_open": "Di Cal.com, buka pengaturan, lalu Webhooks, dan buat webhook.",
+      "step_paste": "Tempel alamat dan rahasia di bawah.",
+      "step_events": "Pilih peristiwa pemesanan dibuat, dijadwalkan ulang, dan dibatalkan, lalu simpan.",
+      "url": "Alamat webhook (Subscriber URL)",
+      "secret": "Rahasia",
+      "copy": "Salin",
+      "copy_failed": "Gagal menyalin",
+      "note": "Hari dalam UTC. Bot dan pemesanan yang dibatalkan tidak dihitung."
     }
   }
 }

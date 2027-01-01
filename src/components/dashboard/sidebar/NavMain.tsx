@@ -12,7 +12,7 @@ import { DASHBOARD_ROUTES, useDashboardRoute } from '@/hooks/use-dashboard-route
 
 const groups = [
   { label: 'sidebar.management', pages: ['links'] },
-  { label: 'sidebar.analytics', pages: ['analysis', 'realtime'] },
+  { label: 'sidebar.analytics', pages: ['analysis', 'reports', 'realtime'] },
   { label: 'sidebar.maintenance', pages: ['check', 'migrate'] },
 ] as const
 

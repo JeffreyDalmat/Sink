@@ -110,6 +110,25 @@
       "last_6h": "Letzte 6 Stunden",
       "last_12h": "Letzte 12 Stunden",
       "last_24h": "Letzte 24 Stunden"
+    },
+    "reports": {
+      "clicks": "Klicks",
+      "bookings": "Buchungen",
+      "rate": "Buchungsrate",
+      "by_link": "Ergebnisse nach Link",
+      "direct": "Ohne Kurzlink",
+      "last_12m": "Letzte 12 Monate",
+      "all_time": "Gesamter Zeitraum",
+      "connect": "Cal.com verbinden",
+      "connect_description": "Cal.com meldet Sink jede Buchung, damit Sie sehen, von welchem Link sie stammt.",
+      "step_open": "Öffnen Sie in Cal.com die Einstellungen, dann Webhooks, und erstellen Sie einen Webhook.",
+      "step_paste": "Fügen Sie die Adresse und das Secret unten ein.",
+      "step_events": "Wählen Sie die Ereignisse für erstellte, verschobene und stornierte Buchungen und speichern Sie.",
+      "url": "Webhook-Adresse (Subscriber URL)",
+      "secret": "Secret",
+      "copy": "Kopieren",
+      "copy_failed": "Kopieren fehlgeschlagen",
+      "note": "Tage in UTC. Bots und stornierte Buchungen werden nicht gezählt."
     }
   }
 }

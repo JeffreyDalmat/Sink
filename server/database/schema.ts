@@ -72,6 +72,34 @@ export const utmTemplates = sqliteTable('utm_templates', {
   content: text().notNull().default(''),
 })
 
+/** Regular clicks per UTC day, kept after Analytics Engine drops the raw events. */
+export const dailyClicks = sqliteTable(
+  'daily_clicks',
+  {
+    day: text().notNull(),
+    slug: text().notNull(),
+    country: text().notNull(),
+    referer: text().notNull(),
+    clicks: integer().notNull(),
+  },
+  (table) => [primaryKey({ columns: [table.day, table.slug, table.country, table.referer] })],
+)
+
+/** Bookings reported by Cal.com. No attendee data is stored. */
+export const conversions = sqliteTable(
+  'conversions',
+  {
+    uid: text().primaryKey(),
+    slug: text(),
+    eventType: text('event_type').notNull(),
+    status: text({ enum: ['booked', 'cancelled'] })
+      .notNull()
+      .default('booked'),
+    createdAt: integer('created_at').notNull(),
+  },
+  (table) => [index('conversions_created_at_idx').on(table.createdAt)],
+)
+
 export const linkTombstones = sqliteTable('link_tombstones', {
   slug: text().primaryKey(),
   deletedAt: integer('deleted_at').notNull(),

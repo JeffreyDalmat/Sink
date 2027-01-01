@@ -110,6 +110,25 @@
       "last_6h": "Ultime 6 ore",
       "last_12h": "Ultime 12 ore",
       "last_24h": "Ultime 24 ore"
+    },
+    "reports": {
+      "clicks": "Clic",
+      "bookings": "Prenotazioni",
+      "rate": "Tasso di prenotazione",
+      "by_link": "Risultati per link",
+      "direct": "Senza link breve",
+      "last_12m": "Ultimi 12 mesi",
+      "all_time": "Dall’inizio",
+      "connect": "Collega Cal.com",
+      "connect_description": "Cal.com avvisa Sink a ogni prenotazione, così vedi da quale link proviene.",
+      "step_open": "In Cal.com apri le impostazioni, poi Webhooks, e crea un webhook.",
+      "step_paste": "Incolla l’indirizzo e il segreto qui sotto.",
+      "step_events": "Seleziona gli eventi di prenotazione creata, riprogrammata e annullata, poi salva.",
+      "url": "Indirizzo del webhook (Subscriber URL)",
+      "secret": "Segreto",
+      "copy": "Copia",
+      "copy_failed": "Copia non riuscita",
+      "note": "I giorni sono in UTC. Bot e prenotazioni annullate non sono conteggiati."
     }
   }
 }

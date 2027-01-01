@@ -27,6 +27,7 @@
   "nav": {
     "links": "リンク",
     "analysis": "分析",
+    "reports": "レポート",
     "realtime": "リアルタイム",
     "check": "リンクチェック",
     "migrate": "インポート / エクスポート"

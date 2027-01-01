@@ -27,6 +27,7 @@
   "nav": {
     "links": "Liens",
     "analysis": "Statistiques",
+    "reports": "Bilan",
     "realtime": "Realtime",
     "check": "Check",
     "migrate": "Import/Export"

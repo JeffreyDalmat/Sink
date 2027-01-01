@@ -1,6 +1,6 @@
 import { useLocation } from '@tanstack/react-router'
 import type { LucideIcon } from 'lucide-react'
-import { Activity, ChartArea, FolderSync, Link2, ScanSearch } from 'lucide-react'
+import { Activity, CalendarCheck, ChartArea, FolderSync, Link2, ScanSearch } from 'lucide-react'
 
 export interface DashboardRouteConfig {
   readonly paths: readonly string[]
@@ -28,6 +28,11 @@ export const DASHBOARD_ROUTES = {
     paths: ['/dashboard/realtime'],
     titleKey: 'nav.realtime',
     icon: Activity,
+  },
+  reports: {
+    paths: ['/dashboard/reports'],
+    titleKey: 'nav.reports',
+    icon: CalendarCheck,
   },
   check: {
     paths: ['/dashboard/check'],

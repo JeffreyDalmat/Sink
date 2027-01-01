@@ -110,6 +110,25 @@
       "last_6h": "지난 6시간",
       "last_12h": "지난 12시간",
       "last_24h": "지난 24시간"
+    },
+    "reports": {
+      "clicks": "클릭 수",
+      "bookings": "예약 수",
+      "rate": "예약률",
+      "by_link": "링크별 결과",
+      "direct": "단축 링크 없음",
+      "last_12m": "최근 12개월",
+      "all_time": "전체 기간",
+      "connect": "Cal.com 연결",
+      "connect_description": "예약이 생길 때마다 Cal.com이 Sink에 알려 어느 링크에서 왔는지 확인할 수 있습니다.",
+      "step_open": "Cal.com 설정에서 Webhooks를 열고 웹훅을 만드세요.",
+      "step_paste": "아래 주소와 시크릿을 붙여넣으세요.",
+      "step_events": "예약 생성, 일정 변경, 취소 이벤트를 선택한 뒤 저장하세요.",
+      "url": "웹훅 주소(Subscriber URL)",
+      "secret": "시크릿",
+      "copy": "복사",
+      "copy_failed": "복사하지 못했습니다",
+      "note": "날짜는 UTC 기준입니다. 봇과 취소된 예약은 집계하지 않습니다."
     }
   }
 }

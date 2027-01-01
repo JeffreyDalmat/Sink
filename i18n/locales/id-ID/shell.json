@@ -27,6 +27,7 @@
   "nav": {
     "links": "Tautan",
     "analysis": "Analisis",
+    "reports": "Laporan",
     "realtime": "Real-time",
     "check": "Check",
     "migrate": "Impor/Ekspor"
