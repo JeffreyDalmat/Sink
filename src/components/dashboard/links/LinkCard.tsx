@@ -28,6 +28,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip
 import { getDashboardLinkDetailSearch } from '@/hooks/use-dashboard-route-state'
 import { useLinkCountersContext } from '@/hooks/use-link-counters'
 import { getFaviconUrl } from '@/lib/geo-chart'
+import { getShortLinkHost } from '@/lib/short-link-host'
 import { longDate, shortDate } from '@/lib/time'
 import { cn } from '@/lib/utils'
 import { useAuthStore } from '@/stores/useAuthStore'
@@ -86,7 +87,7 @@ export function LinkCard({
       ]
     : []
 
-  const host = typeof window !== 'undefined' ? window.location.host : ''
+  const host = typeof window !== 'undefined' ? getShortLinkHost(window.location.host) : ''
   const protocol = typeof window !== 'undefined' ? window.location.protocol : 'https:'
   const displayHost = link.domain || host
   const shortLink = `${protocol}//${displayHost}/${link.slug}`

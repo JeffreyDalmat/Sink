@@ -35,6 +35,7 @@ import {
   getLinkUrlValidationError,
   normalizeLinkFormSubmitPayload,
 } from '@/lib/link-form'
+import { getShortLinkHost } from '@/lib/short-link-host'
 import { cn } from '@/lib/utils'
 import { isInvalid, makeZodValidator, toFieldErrors } from '@/lib/validation'
 import { useAuthStore } from '@/stores/useAuthStore'
@@ -126,20 +127,18 @@ export function LinkEditorForm({
   const form = useLinkEditorForm(initialValues, async (value) => {
     try {
       const linkData = normalizeLinkFormSubmitPayload(value, isEdit, globalDefaults)
-      const { link: savedLink, shortLink: responseShortLink } = await apiFetch<{
-        link: DashboardLink
-        shortLink?: string
-      }>(isEdit ? '/api/link/edit' : '/api/link/create', {
-        method: isEdit ? 'PUT' : 'POST',
-        body: linkData,
-      })
+      const { link: savedLink } = await apiFetch<{ link: DashboardLink }>(
+        isEdit ? '/api/link/edit' : '/api/link/create',
+        {
+          method: isEdit ? 'PUT' : 'POST',
+          body: linkData,
+        },
+      )
       onSuccess(savedLink)
       if (isEdit) {
         toast.success(t('links.update_success'))
       } else {
-        const shortUrl =
-          responseShortLink ||
-          buildShortUrl(window.location.origin, savedLink.slug, savedLink.domain)
+        const shortUrl = buildShortUrl(`${protocol}//${host}`, savedLink.slug, savedLink.domain)
         const copied = await copyToClipboard(shortUrl)
         toast.success(copied ? t('links.create_and_copied') : t('links.create_success'), {
           description: shortUrl,
@@ -201,7 +200,7 @@ export function LinkEditorForm({
   }, [isDirty, onDirtyChange])
 
   const duplicateLink = useDuplicateLink(currentUrl, duplicateOf?.slug ?? link.slug)
-  const host = typeof window !== 'undefined' ? window.location.host : ''
+  const host = typeof window !== 'undefined' ? getShortLinkHost(window.location.host) : ''
   const protocol = typeof window !== 'undefined' ? window.location.protocol : 'https:'
   const shortDuplicateLink = duplicateLink
     ? buildShortUrl(`${protocol}//${host}`, duplicateLink.slug, duplicateLink.domain)

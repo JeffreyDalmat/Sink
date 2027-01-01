@@ -24,6 +24,7 @@ import {
 import { LinkCountersContext, useLinkCounters } from '@/hooks/use-link-counters'
 import { apiFetch } from '@/lib/api'
 import { parseDashboardSlug } from '@/lib/dashboard-query'
+import { getShortLinkHost } from '@/lib/short-link-host'
 import { useAuthStore } from '@/stores/useAuthStore'
 import { useLinksStore } from '@/stores/useLinksStore'
 import type { DashboardLink } from '@/types/dashboard-links'
@@ -182,7 +183,7 @@ function LinkOverview({ link }: { link: DashboardLink }) {
               </p>
             ) : null}
             <p className="truncate pt-1 text-xs text-muted-foreground">
-              {link.domain || window.location.host}
+              {link.domain || getShortLinkHost(window.location.host)}
             </p>
           </div>
         </CardContent>
