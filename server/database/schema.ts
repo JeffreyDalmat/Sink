@@ -95,10 +95,21 @@ export const conversions = sqliteTable(
     status: text({ enum: ['booked', 'cancelled'] })
       .notNull()
       .default('booked'),
+    startsAt: integer('starts_at'),
+    outcome: text({ enum: ['attended', 'won', 'lost'] }),
+    /** Deal value in cents. */
+    amount: integer(),
     createdAt: integer('created_at').notNull(),
   },
   (table) => [index('conversions_created_at_idx').on(table.createdAt)],
 )
+
+/** Public, revocable report pages. Each one covers the links of one folder. */
+export const sharedReports = sqliteTable('shared_reports', {
+  token: text().primaryKey(),
+  folder: text().notNull().unique(),
+  createdAt: integer('created_at').notNull(),
+})
 
 export const linkTombstones = sqliteTable('link_tombstones', {
   slug: text().primaryKey(),

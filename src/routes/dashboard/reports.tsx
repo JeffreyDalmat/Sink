@@ -1,16 +1,25 @@
 import { useQuery } from '@tanstack/react-query'
 import { createFileRoute } from '@tanstack/react-router'
-import { useMemo, useState } from 'react'
+import { Settings2 } from 'lucide-react'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import type { Report } from '#shared/schemas/report'
-import { buildReportSeries, daysAgo } from '#shared/utils/report-series'
+import type { LinkFolder } from '#shared/types/link'
 import { DashboardHeaderActions } from '@/components/dashboard/DashboardHeaderActions'
+import { AssistantModal } from '@/components/dashboard/reports/AssistantModal'
+import { BookingsTable } from '@/components/dashboard/reports/BookingsTable'
 import { CalSetupModal } from '@/components/dashboard/reports/CalSetupModal'
-import { ReportChart } from '@/components/dashboard/reports/ReportChart'
-import { ReportLinksTable, ReportTopTable } from '@/components/dashboard/reports/ReportTables'
+import { ClientReportsModal } from '@/components/dashboard/reports/ClientReportsModal'
+import { ReportContent } from '@/components/dashboard/reports/ReportContent'
+import { ReportRangeSelect } from '@/components/dashboard/reports/ReportRangeSelect'
 import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu'
 import {
   Select,
   SelectContent,
@@ -20,74 +29,78 @@ import {
 } from '@/components/ui/select'
 import { Skeleton } from '@/components/ui/skeleton'
 import { apiFetch, getApiErrorMessage } from '@/lib/api'
-import { formatNumber, formatPercent } from '@/lib/number'
+import { getRangeStart, type ReportRange } from '@/lib/report-range'
 
 export const Route = createFileRoute('/dashboard/reports')({
   ssr: false,
   component: ReportsPage,
 })
 
-const RANGES = [
-  { value: '30', labelKey: 'dashboard.date_picker.last_30d' },
-  { value: '90', labelKey: 'dashboard.date_picker.last_90d' },
-  { value: '365', labelKey: 'dashboard.reports.last_12m' },
-  { value: 'all', labelKey: 'dashboard.reports.all_time' },
-] as const
+const OWN_LINKS = ''
 
 function ReportsPage() {
-  const { t, i18n } = useTranslation()
-  const [range, setRange] = useState<(typeof RANGES)[number]['value']>('365')
-  const [setupOpen, setSetupOpen] = useState(false)
-  const from = range === 'all' ? undefined : daysAgo(Number(range) - 1)
+  const { t } = useTranslation()
+  const [range, setRange] = useState<ReportRange>('365d')
+  const [folder, setFolder] = useState(OWN_LINKS)
+  const [modal, setModal] = useState<'cal' | 'clients' | 'assistant' | null>(null)
+  const from = getRangeStart(range)
   const query = useQuery({
-    queryKey: ['reports', range, from],
-    queryFn: () => apiFetch<Report>('/api/reports', { query: { from } }),
+    queryKey: ['reports', 'data', folder, from],
+    queryFn: () =>
+      apiFetch<Report>('/api/reports', { query: { from, folder: folder || undefined } }),
   })
-  const report = query.data
-
-  const points = useMemo(() => {
-    if (!report?.since) return []
-    // Start at the first recorded day rather than drawing months without data.
-    const start = from && from > report.since ? from : report.since
-    return buildReportSeries(report.days, start, daysAgo(0))
-  }, [report, from])
-
-  const clicks = points.reduce((sum, point) => sum + point.clicks, 0)
-  const bookings = points.reduce((sum, point) => sum + point.bookings, 0)
-  const attributed = report?.links.reduce(
-    (sum, link) => sum + (link.slug === null ? 0 : link.bookings),
-    0,
-  )
-  const counters = [
-    { label: t('dashboard.reports.clicks'), value: formatNumber(clicks, i18n.language) },
-    { label: t('dashboard.reports.bookings'), value: formatNumber(bookings, i18n.language) },
-    {
-      label: t('dashboard.reports.rate'),
-      value: clicks ? formatPercent(((attributed ?? 0) / clicks) * 100, i18n.language) : '–',
-    },
-  ]
+  const folders = useQuery({
+    queryKey: ['link-folders', 'reports'],
+    queryFn: () => apiFetch<LinkFolder[]>('/api/link/folders'),
+  })
+  const modalProps = (name: typeof modal) => ({
+    open: modal === name,
+    onOpenChange: (open: boolean) => setModal(open ? name : null),
+  })
 
   return (
     <div className="space-y-4">
       <h1 className="sr-only">{t('nav.reports')}</h1>
       <DashboardHeaderActions>
-        <Select value={range} onValueChange={(value) => value && setRange(value)}>
-          <SelectTrigger aria-label={t('dashboard.date_range')}>
-            <SelectValue>
-              {t(RANGES.find((item) => item.value === range)?.labelKey ?? RANGES[0].labelKey)}
-            </SelectValue>
+        <Select value={folder} onValueChange={(value) => setFolder(value ?? OWN_LINKS)}>
+          <SelectTrigger className="max-w-44" aria-label={t('links.folder.label')}>
+            <SelectValue>{folder || t('dashboard.reports.own_links')}</SelectValue>
           </SelectTrigger>
           <SelectContent>
-            {RANGES.map(({ value, labelKey }) => (
-              <SelectItem key={value} value={value}>
-                {t(labelKey)}
+            <SelectItem value={OWN_LINKS}>{t('dashboard.reports.own_links')}</SelectItem>
+            {folders.data?.map(({ name }) => (
+              <SelectItem key={name} value={name}>
+                {name}
               </SelectItem>
             ))}
           </SelectContent>
         </Select>
-        <Button type="button" variant="outline" onClick={() => setSetupOpen(true)}>
-          {t('dashboard.reports.connect')}
-        </Button>
+        <ReportRangeSelect value={range} onChange={setRange} />
+        <DropdownMenu>
+          <DropdownMenuTrigger
+            render={
+              <Button
+                type="button"
+                variant="outline"
+                size="icon"
+                aria-label={t('dashboard.reports.settings')}
+              />
+            }
+          >
+            <Settings2 aria-hidden="true" />
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end" className="min-w-48">
+            <DropdownMenuItem onClick={() => setModal('clients')}>
+              {t('dashboard.reports.clients')}
+            </DropdownMenuItem>
+            <DropdownMenuItem onClick={() => setModal('cal')}>
+              {t('dashboard.reports.connect')}
+            </DropdownMenuItem>
+            <DropdownMenuItem onClick={() => setModal('assistant')}>
+              {t('dashboard.reports.assistant')}
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
       </DashboardHeaderActions>
 
       {query.isError ? (
@@ -104,59 +117,17 @@ function ReportsPage() {
             {t('common.try_again')}
           </Button>
         </div>
-      ) : !report ? (
+      ) : !query.data ? (
         <Skeleton className="h-96 w-full" />
       ) : (
-        <>
-          <div className="grid grid-cols-3 gap-3 lg:gap-4">
-            {counters.map(({ label, value }) => (
-              <Card key={label} size="sm">
-                <CardHeader>
-                  <CardTitle className="text-sm font-medium text-muted-foreground">
-                    <h2>{label}</h2>
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="text-2xl font-bold tracking-tight tabular-nums">
-                  {value}
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-
-          {points.length > 1 ? (
-            <Card size="sm">
-              <CardContent>
-                <ReportChart points={points} />
-              </CardContent>
-            </Card>
-          ) : null}
-
-          {report.links.length ? (
-            <>
-              <ReportLinksTable links={report.links} />
-              <div className="grid gap-4 lg:grid-cols-2">
-                <ReportTopTable
-                  title={t('dashboard.referers')}
-                  type="referer"
-                  rows={report.referers}
-                />
-                <ReportTopTable
-                  title={t('dashboard.metrics.country')}
-                  type="country"
-                  rows={report.countries}
-                />
-              </div>
-            </>
-          ) : (
-            <output className="block py-6 text-center text-sm text-muted-foreground">
-              {t('dashboard.no_visits')}
-            </output>
-          )}
-          <p className="text-xs text-muted-foreground">{t('dashboard.reports.note')}</p>
-        </>
+        <ReportContent report={query.data} from={from}>
+          {folder === OWN_LINKS ? <BookingsTable /> : null}
+        </ReportContent>
       )}
 
-      <CalSetupModal open={setupOpen} onOpenChange={setSetupOpen} />
+      <ClientReportsModal {...modalProps('clients')} folders={folders.data ?? []} />
+      <CalSetupModal {...modalProps('cal')} />
+      <AssistantModal {...modalProps('assistant')} />
     </div>
   )
 }
