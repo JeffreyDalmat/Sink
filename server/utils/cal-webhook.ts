@@ -1,12 +1,12 @@
-import { defineHandler } from 'nitro'
+import type { H3Event } from 'nitro/h3'
 import { createError, getHeader } from 'nitro/h3'
 
-import { CalWebhookSchema, isCalSignatureValid, recordCalEvent } from '../../services/conversions'
+import { type CalWebhook, CalWebhookSchema, isCalSignatureValid } from '../services/conversions'
 
-export default defineHandler(async (event) => {
+export async function readCalWebhook(event: H3Event, shareToken?: string): Promise<CalWebhook> {
   const rawBody = await event.req.text()
   const signature = getHeader(event, 'x-cal-signature-256') ?? ''
-  if (!(await isCalSignatureValid(event, rawBody, signature)))
+  if (!(await isCalSignatureValid(event, rawBody, signature, shareToken)))
     throw createError({ status: 401, statusText: 'Invalid signature' })
 
   let body: unknown
@@ -17,7 +17,5 @@ export default defineHandler(async (event) => {
   }
   const webhook = CalWebhookSchema.safeParse(body)
   if (!webhook.success) throw createError({ status: 400, statusText: 'Invalid payload' })
-
-  await recordCalEvent(event, webhook.data)
-  return { ok: true }
-})
+  return webhook.data
+}

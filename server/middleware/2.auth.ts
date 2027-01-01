@@ -7,11 +7,12 @@ import {
   mapCloudflareAccessIdentity,
   verifyCloudflareAccess,
 } from '../utils/cloudflare-access'
+import { isAssistantRequest } from '../utils/derived-token'
 import { timingSafeStringEqual } from '../utils/link-password'
 import { isAdmin } from '../utils/ownership'
 
 const ADMIN_ONLY_ROUTES =
-  /^\/api\/(?:backup|reports(?:\/cal)?|link\/migration\/run|link\/owner|link\/owners)\/?$/
+  /^\/api\/(?:backup|reports(?:\/[\w-]+)?|link\/migration\/run|link\/owner|link\/owners)\/?$/
 
 export default defineMiddleware(async (event) => {
   const pathname = event.url.pathname
@@ -22,11 +23,19 @@ export default defineMiddleware(async (event) => {
     return
 
   // Cal.com signs its requests, and the handler verifies the signature.
-  if (event.req.method === 'POST' && pathname === '/api/webhooks/cal') return
+  if (event.req.method === 'POST' && /^\/api\/webhooks\/cal(?:\/[\w-]+)?$/.test(pathname)) return
+
+  // Shared reports are public to anyone who holds their unguessable token.
+  if (event.req.method === 'GET' && /^\/api\/share\/[\w-]+$/.test(pathname)) return
 
   const token = getHeader(event, 'Authorization')?.replace(/^Bearer\s+/, '')
   const expectedToken = getRuntimeConfig(event).siteToken
-  if (token && expectedToken && (await timingSafeStringEqual(token, expectedToken))) {
+  if (
+    token &&
+    expectedToken &&
+    ((await timingSafeStringEqual(token, expectedToken)) ||
+      (await isAssistantRequest(event, token)))
+  ) {
     event.context.authMethod = 'site-token'
     event.context.userID = 'root'
     event.context.userEmail = `root@${getRequestURL(event).hostname}`

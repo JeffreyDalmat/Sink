@@ -15,12 +15,12 @@ defineRouteMeta({
 })
 
 export default defineHandler(async (event) => {
-  const { from } = await getValidatedQuery(event, ReportQuerySchema)
+  const query = await getValidatedQuery(event, ReportQuerySchema)
   try {
     // Bring today's clicks in. The stored history stays available if this fails.
     await syncClickHistory(requireCloudflareEnv(event))
   } catch {
     console.error('[click-history] Sync failed')
   }
-  return getReport(event, from)
+  return getReport(event, query)
 })
