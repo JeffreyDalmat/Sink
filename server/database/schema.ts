@@ -61,6 +61,15 @@ export const linkTags = sqliteTable(
   ],
 )
 
+export const utmTemplates = sqliteTable('utm_templates', {
+  name: text().primaryKey(),
+  source: text().notNull().default(''),
+  medium: text().notNull().default(''),
+  campaign: text().notNull().default(''),
+  term: text().notNull().default(''),
+  content: text().notNull().default(''),
+})
+
 export const linkTombstones = sqliteTable('link_tombstones', {
   slug: text().primaryKey(),
   deletedAt: integer('deleted_at').notNull(),
