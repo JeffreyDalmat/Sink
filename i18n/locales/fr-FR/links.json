@@ -151,6 +151,14 @@
       "generate_ai_slug": "Générer un slug avec l’IA",
       "utm_builder": "Générateur UTM",
       "utm_description": "Créez des paramètres UTM localement et ajoutez-les à l’URL de destination.",
+      "utm_template": "Modèle",
+      "utm_template_choose": "Choisir un modèle",
+      "utm_template_empty": "Aucun modèle enregistré",
+      "utm_template_name": "Nom du modèle",
+      "utm_template_save": "Enregistrer",
+      "utm_template_saved": "Modèle enregistré",
+      "utm_template_delete": "Supprimer le modèle",
+      "utm_template_deleted": "Modèle supprimé",
       "utm_preview": "Aperçu",
       "utm_source": "Source UTM",
       "utm_medium": "Support UTM",
@@ -216,6 +224,14 @@
       "deleting": "Suppression {completed}/{total}…",
       "delete_success": "{count} liens supprimés",
       "delete_partial": "{deleted} liens supprimés, {failed} échec(s)."
+    },
+    "folder": {
+      "label": "Dossier",
+      "all": "Tous les dossiers",
+      "placeholder": "Choisissez un dossier ou saisissez un nouveau nom",
+      "move": "Déplacer dans un dossier",
+      "move_description": "Laissez le nom vide pour sortir les liens de leur dossier.",
+      "moved": "Liens déplacés : {count}"
     }
   }
 }

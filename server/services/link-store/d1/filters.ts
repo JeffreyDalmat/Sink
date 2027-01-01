@@ -16,6 +16,7 @@ export interface LinkFilterOptions {
   url?: string
   tag?: string
   domain?: string
+  folder?: string
   /** Admin-only: restrict to one owner's links, or UNASSIGNED_OWNER. Ignored for non-admins. */
   owner?: string
   status?: LinkStatus
@@ -46,6 +47,7 @@ export function normalizeLinkFilters(
     status: options.status ?? 'active',
     tag: options.tag,
     domain: options.domain ? normalizeDomain(options.domain) : undefined,
+    folder: options.folder,
     owner: scope.admin && options.owner ? options.owner.toLowerCase() : undefined,
   }
 }
@@ -64,12 +66,13 @@ export function exactTagCondition(db: LinkDatabase, tag: string | undefined) {
 export function commonLinkConditions(
   db: LinkDatabase,
   scope: OwnerScope,
-  { status, tag, domain, owner }: Omit<LinkPageFilters, 'sort'>,
+  { status, tag, domain, folder, owner }: Omit<LinkPageFilters, 'sort'>,
 ) {
   return [
     statusCondition(status),
     ownerCondition(scope, owner),
     domain ? eq(links.domain, domain) : undefined,
+    folder ? eq(links.folder, folder) : undefined,
     exactTagCondition(db, tag),
   ]
 }

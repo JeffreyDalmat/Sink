@@ -151,6 +151,14 @@
       "generate_ai_slug": "AI でスラッグを生成",
       "utm_builder": "UTM ビルダー",
       "utm_description": "UTM パラメータを作成して転送先 URL に付与します。",
+      "utm_template": "テンプレート",
+      "utm_template_choose": "テンプレートを選択",
+      "utm_template_empty": "保存済みのテンプレートはありません",
+      "utm_template_name": "テンプレート名",
+      "utm_template_save": "保存",
+      "utm_template_saved": "テンプレートを保存しました",
+      "utm_template_delete": "テンプレートを削除",
+      "utm_template_deleted": "テンプレートを削除しました",
       "utm_preview": "プレビュー",
       "utm_source": "UTM ソース",
       "utm_medium": "UTM メディア",
@@ -216,6 +224,14 @@
       "deleting": "削除中 {completed}/{total}…",
       "delete_success": "{count} 件のリンクを削除しました",
       "delete_partial": "{deleted} 件削除、{failed} 件失敗しました。"
+    },
+    "folder": {
+      "label": "フォルダー",
+      "all": "すべてのフォルダー",
+      "placeholder": "フォルダーを選択するか新しい名前を入力",
+      "move": "フォルダーに移動",
+      "move_description": "名前を空にすると、リンクをフォルダーから外します。",
+      "moved": "{count} 件のリンクを移動しました"
     }
   }
 }

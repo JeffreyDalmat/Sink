@@ -12,7 +12,7 @@ export type LinkListStatus = 'loading' | 'ready' | 'complete' | 'error'
 
 export type LinkFeedFilters = Pick<
   ReturnType<typeof useLinksStore.getState>,
-  'status' | 'sort' | 'tag' | 'domain' | 'owner'
+  'status' | 'sort' | 'tag' | 'domain' | 'folder' | 'owner'
 >
 
 function matchesLinkFilters(link: DashboardLink, filters: LinkFeedFilters): boolean {
@@ -24,12 +24,13 @@ function matchesLinkFilters(link: DashboardLink, filters: LinkFeedFilters): bool
     (filters.status === 'expired') === isExpired &&
     (!filters.tag || Boolean(link.tags?.includes(filters.tag))) &&
     (!filters.domain || link.domain === filters.domain) &&
+    (!filters.folder || link.folder === filters.folder) &&
     matchesOwner
   )
 }
 
 export function useLinksFeed(filters: LinkFeedFilters) {
-  const { status, sort, tag, domain, owner } = filters
+  const { status, sort, tag, domain, folder, owner } = filters
   const setSort = useLinksStore((state) => state.setSort)
   const subscribeLinkUpdate = useLinksStore((state) => state.subscribeLinkUpdate)
 
@@ -60,6 +61,7 @@ export function useLinksFeed(filters: LinkFeedFilters) {
           status,
           ...(tag ? { tag } : {}),
           ...(domain ? { domain } : {}),
+          ...(folder ? { folder } : {}),
           ...(owner ? { owner } : {}),
         },
       })
@@ -83,7 +85,7 @@ export function useLinksFeed(filters: LinkFeedFilters) {
     } finally {
       if (requestRef.current === controller) requestRef.current = null
     }
-  }, [sort, status, tag, domain, owner, fetchCounters])
+  }, [sort, status, tag, domain, folder, owner, fetchCounters])
 
   useEffect(() => {
     void loadPage()
@@ -114,7 +116,7 @@ export function useLinksFeed(filters: LinkFeedFilters) {
   }, [loadNextPage, listStatus, links.length])
 
   useEffect(() => {
-    const activeFilters = { status, sort, tag, domain, owner }
+    const activeFilters = { status, sort, tag, domain, folder, owner }
     return subscribeLinkUpdate(({ link, type }) => {
       if (type === 'delete') {
         setLinks((prev) => prev.filter((item) => item.slug !== link.slug))
@@ -147,7 +149,7 @@ export function useLinksFeed(filters: LinkFeedFilters) {
       setLinks((prev) => [link, ...prev.filter((item) => item.slug !== link.slug)])
       void fetchCounters([link.id])
     })
-  }, [status, sort, tag, domain, owner, setSort, subscribeLinkUpdate, fetchCounters])
+  }, [status, sort, tag, domain, folder, owner, setSort, subscribeLinkUpdate, fetchCounters])
 
   return {
     links,

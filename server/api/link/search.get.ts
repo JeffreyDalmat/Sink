@@ -48,6 +48,13 @@ defineRouteMeta({
         description: 'Exact domain filter (host)',
       },
       {
+        name: 'folder',
+        in: 'query',
+        required: false,
+        schema: { type: 'string' },
+        description: 'Exact folder filter',
+      },
+      {
         name: 'owner',
         in: 'query',
         required: false,

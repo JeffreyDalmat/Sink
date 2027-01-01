@@ -4,6 +4,7 @@ import {
   CalendarPlus2,
   EyeOff,
   Flame,
+  Folder,
   Hourglass,
   Lock,
   MousePointerClick,
@@ -262,8 +263,15 @@ export function LinkCard({
         </p>
 
         <div className="mt-auto flex flex-col gap-3">
-          {tags.length > 0 ? (
+          {link.folder || tags.length > 0 ? (
             <div className="flex h-5 w-full min-w-0 items-center gap-1">
+              {link.folder ? (
+                <Badge variant="secondary" className="max-w-40 min-w-0 shrink">
+                  <Folder aria-hidden="true" />
+                  <span className="sr-only">{t('links.folder.label')}: </span>
+                  <span className="truncate">{link.folder}</span>
+                </Badge>
+              ) : null}
               {visibleTags.map((tag) => (
                 <Badge key={tag} variant="outline" className="max-w-24 min-w-0 shrink truncate">
                   {tag}

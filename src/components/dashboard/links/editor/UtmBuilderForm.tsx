@@ -8,13 +8,7 @@ import { Field, FieldGroup, FieldLabel } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
 import { cn } from '@/lib/utils'
 
-interface UtmValues {
-  source: string
-  medium: string
-  campaign: string
-  term: string
-  content: string
-}
+import { UtmTemplatePicker, type UtmValues } from './UtmTemplatePicker'
 
 function getQueryValue(value: string | string[] | undefined): string {
   return Array.isArray(value) ? (value[0] ?? '') : (value ?? '')
@@ -97,6 +91,21 @@ export function UtmBuilderForm({ url, formId, onApply, onCanApplyChange }: UtmBu
     >
       <div className="w-full space-y-5 px-1">
         <FieldGroup>
+          <UtmTemplatePicker
+            idPrefix={formId}
+            values={utm}
+            onSelect={(template) =>
+              setUtm((prev) => ({
+                source: template.source,
+                medium: template.medium,
+                campaign: template.campaign,
+                // Term and content usually belong to one link, so a template only sets them when saved with them.
+                term: template.term || prev.term,
+                content: template.content || prev.content,
+              }))
+            }
+          />
+
           <div className="grid gap-4 md:grid-cols-2">
             <Field>
               <FieldLabel htmlFor={`${formId}-utm-source`}>{t('links.form.utm_source')}</FieldLabel>

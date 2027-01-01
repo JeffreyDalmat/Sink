@@ -151,6 +151,14 @@
       "generate_ai_slug": "Genera slug con IA",
       "utm_builder": "Generatore UTM",
       "utm_description": "Crea parametri UTM localmente e aggiungili all'URL di destinazione.",
+      "utm_template": "Modello",
+      "utm_template_choose": "Scegli un modello",
+      "utm_template_empty": "Nessun modello salvato",
+      "utm_template_name": "Nome del modello",
+      "utm_template_save": "Salva",
+      "utm_template_saved": "Modello salvato",
+      "utm_template_delete": "Elimina modello",
+      "utm_template_deleted": "Modello eliminato",
       "utm_preview": "Anteprima",
       "utm_source": "Sorgente UTM",
       "utm_medium": "Mezzo UTM",
@@ -216,6 +224,14 @@
       "deleting": "Eliminazione {completed}/{total}…",
       "delete_success": "{count} link eliminati",
       "delete_partial": "{deleted} link eliminati, {failed} non riusciti."
+    },
+    "folder": {
+      "label": "Cartella",
+      "all": "Tutte le cartelle",
+      "placeholder": "Scegli una cartella o scrivi un nuovo nome",
+      "move": "Sposta nella cartella",
+      "move_description": "Lascia vuoto il nome per togliere i link dalla cartella.",
+      "moved": "{count} link spostati"
     }
   }
 }

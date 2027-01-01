@@ -47,6 +47,13 @@ defineRouteMeta({
         description: 'Exact domain filter (host)',
       },
       {
+        name: 'folder',
+        in: 'query',
+        required: false,
+        schema: { type: 'string' },
+        description: 'Exact folder filter',
+      },
+      {
         name: 'owner',
         in: 'query',
         required: false,
@@ -66,12 +73,12 @@ defineRouteMeta({
 })
 
 export default defineHandler(async (event) => {
-  const { limit, cursor, sort, tag, domain, owner, status } = await getValidatedQuery(
+  const { limit, cursor, sort, tag, domain, folder, owner, status } = await getValidatedQuery(
     event,
     ListLinksQuerySchema,
   )
 
-  const list = await listLinks(event, { limit, cursor, sort, tag, domain, owner, status })
+  const list = await listLinks(event, { limit, cursor, sort, tag, domain, folder, owner, status })
   return {
     ...list,
     links: sanitizeLinksPassword(list.links),

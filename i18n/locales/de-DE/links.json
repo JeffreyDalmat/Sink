@@ -151,6 +151,14 @@
       "generate_ai_slug": "Slug mit KI erzeugen",
       "utm_builder": "UTM-Builder",
       "utm_description": "Erstelle UTM-Parameter lokal und füge sie der Ziel-URL hinzu.",
+      "utm_template": "Vorlage",
+      "utm_template_choose": "Vorlage auswählen",
+      "utm_template_empty": "Keine gespeicherte Vorlage",
+      "utm_template_name": "Vorlagenname",
+      "utm_template_save": "Speichern",
+      "utm_template_saved": "Vorlage gespeichert",
+      "utm_template_delete": "Vorlage löschen",
+      "utm_template_deleted": "Vorlage gelöscht",
       "utm_preview": "Vorschau",
       "utm_source": "UTM-Quelle",
       "utm_medium": "UTM-Medium",
@@ -216,6 +224,14 @@
       "deleting": "Lösche {completed}/{total}…",
       "delete_success": "{count} Links gelöscht",
       "delete_partial": "{deleted} Links gelöscht, {failed} fehlgeschlagen."
+    },
+    "folder": {
+      "label": "Ordner",
+      "all": "Alle Ordner",
+      "placeholder": "Ordner wählen oder neuen Namen eingeben",
+      "move": "In Ordner verschieben",
+      "move_description": "Lassen Sie den Namen leer, um die Links aus ihrem Ordner zu entfernen.",
+      "moved": "{count} Links verschoben"
     }
   }
 }

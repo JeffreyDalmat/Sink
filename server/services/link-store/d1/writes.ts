@@ -1,5 +1,6 @@
-import { and, eq, exists, isNotNull, lte, sql } from 'drizzle-orm'
+import { and, eq, exists, inArray, isNotNull, lte, sql } from 'drizzle-orm'
 import type { BatchItem } from 'drizzle-orm/batch'
+import { chunk } from 'es-toolkit/array'
 import type { H3Event } from 'nitro/h3'
 
 import type { Link } from '#shared/schemas/link'
@@ -173,6 +174,25 @@ export async function d1SetLinkOwner(
     .where(eq(links.slug, slug))
     .returning({ slug: links.slug })
   return updated.length > 0
+}
+
+/** Returns the slugs that exist and belong to the caller. The redirect cache never reads the folder. */
+export async function d1MoveLinks(
+  event: H3Event,
+  slugs: string[],
+  folder: string | null,
+): Promise<string[]> {
+  const db = getRequestDrizzle(event)
+  const moved: string[] = []
+  for (const batch of chunk(slugs, 90)) {
+    const rows = await db
+      .update(links)
+      .set({ folder })
+      .where(and(inArray(links.slug, batch), ownerCondition(getOwnerScope(event))))
+      .returning({ slug: links.slug })
+    moved.push(...rows.map((row) => row.slug))
+  }
+  return moved
 }
 
 export async function d1DeleteLink(event: H3Event, slug: string): Promise<boolean> {

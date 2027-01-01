@@ -151,6 +151,14 @@
       "generate_ai_slug": "Buat slug dengan AI",
       "utm_builder": "Pembuat UTM",
       "utm_description": "Buat parameter UTM secara lokal dan tambahkan ke URL tujuan.",
+      "utm_template": "Templat",
+      "utm_template_choose": "Pilih templat",
+      "utm_template_empty": "Belum ada templat",
+      "utm_template_name": "Nama templat",
+      "utm_template_save": "Simpan",
+      "utm_template_saved": "Templat disimpan",
+      "utm_template_delete": "Hapus templat",
+      "utm_template_deleted": "Templat dihapus",
       "utm_preview": "Pratinjau",
       "utm_source": "Sumber UTM",
       "utm_medium": "Media UTM",
@@ -216,6 +224,14 @@
       "deleting": "Menghapus {completed}/{total}…",
       "delete_success": "{count} tautan dihapus",
       "delete_partial": "{deleted} tautan dihapus, {failed} gagal."
+    },
+    "folder": {
+      "label": "Folder",
+      "all": "Semua folder",
+      "placeholder": "Pilih folder atau ketik nama baru",
+      "move": "Pindahkan ke folder",
+      "move_description": "Kosongkan nama untuk mengeluarkan tautan dari foldernya.",
+      "moved": "{count} tautan dipindahkan"
     }
   }
 }

@@ -151,6 +151,14 @@
       "generate_ai_slug": "Gerar slug com IA",
       "utm_builder": "Construtor UTM",
       "utm_description": "Crie parâmetros UTM localmente e anexe-os à URL de destino.",
+      "utm_template": "Modelo",
+      "utm_template_choose": "Escolher um modelo",
+      "utm_template_empty": "Nenhum modelo salvo",
+      "utm_template_name": "Nome do modelo",
+      "utm_template_save": "Salvar",
+      "utm_template_saved": "Modelo salvo",
+      "utm_template_delete": "Excluir modelo",
+      "utm_template_deleted": "Modelo excluído",
       "utm_preview": "Pré-visualização",
       "utm_source": "Origem UTM",
       "utm_medium": "Mídia UTM",
@@ -216,6 +224,14 @@
       "deleting": "Excluindo {completed}/{total}…",
       "delete_success": "{count} links excluídos",
       "delete_partial": "{deleted} links excluídos, {failed} falharam."
+    },
+    "folder": {
+      "label": "Pasta",
+      "all": "Todas as pastas",
+      "placeholder": "Escolha uma pasta ou digite um novo nome",
+      "move": "Mover para a pasta",
+      "move_description": "Deixe o nome vazio para tirar os links da pasta.",
+      "moved": "{count} links movidos"
     }
   }
 }

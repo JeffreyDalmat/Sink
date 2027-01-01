@@ -151,6 +151,14 @@
       "generate_ai_slug": "使用 AI 產生短連結代碼",
       "utm_builder": "UTM 建構器",
       "utm_description": "在本機建構 UTM 參數並附加到目標 URL。",
+      "utm_template": "範本",
+      "utm_template_choose": "選擇範本",
+      "utm_template_empty": "尚無已儲存的範本",
+      "utm_template_name": "範本名稱",
+      "utm_template_save": "儲存",
+      "utm_template_saved": "範本已儲存",
+      "utm_template_delete": "刪除範本",
+      "utm_template_deleted": "範本已刪除",
       "utm_preview": "預覽",
       "utm_source": "UTM 來源",
       "utm_medium": "UTM 媒介",
@@ -216,6 +224,14 @@
       "deleting": "正在刪除 {completed}/{total}…",
       "delete_success": "已刪除 {count} 條短網址",
       "delete_partial": "已刪除 {deleted} 條短網址，{failed} 條失敗。"
+    },
+    "folder": {
+      "label": "資料夾",
+      "all": "所有資料夾",
+      "placeholder": "選擇資料夾或輸入新名稱",
+      "move": "移至資料夾",
+      "move_description": "名稱留空可將連結移出資料夾。",
+      "moved": "已移動 {count} 個連結"
     }
   }
 }

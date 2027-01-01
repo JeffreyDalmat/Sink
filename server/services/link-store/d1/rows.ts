@@ -15,6 +15,7 @@ export type LinkDatabase = ReturnType<typeof getRequestDrizzle>
 
 const OPTIONAL_LINK_FIELDS = [
   'domain',
+  'folder',
   'comment',
   'expiration',
   'title',
@@ -91,6 +92,7 @@ export function buildD1LinkValues(event: H3Event, link: Link, effectiveExpiresAt
     id: link.id,
     url: link.url,
     domain: link.domain ?? null,
+    folder: link.folder || null,
     comment: link.comment ?? null,
     createdAt: link.createdAt,
     updatedAt: link.updatedAt,

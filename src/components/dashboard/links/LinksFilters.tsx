@@ -3,7 +3,7 @@ import { LoaderCircle } from 'lucide-react'
 import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import type { LinkOwner } from '#shared/types/link'
+import type { LinkFolder, LinkOwner } from '#shared/types/link'
 import { UNASSIGNED_OWNER } from '#shared/types/link'
 import { DomainFilter } from '@/components/dashboard/DomainFilter'
 import { Button } from '@/components/ui/button'
@@ -27,6 +27,7 @@ interface TagCount {
 }
 
 const ALL_TAGS_VALUE = '__sink_all_tags__'
+const ALL_FOLDERS_VALUE = '__sink_all_folders__'
 const ALL_OWNERS_VALUE = '__sink_all_owners__'
 
 export function LinksFilters({ enabled }: { enabled: boolean }) {
@@ -34,10 +35,12 @@ export function LinksFilters({ enabled }: { enabled: boolean }) {
   const isAdmin = useAuthStore((state) => state.isAdmin)
   const accessEnabled = useAuthStore((state) => state.accessEnabled)
   const domain = useLinksStore((state) => state.domain)
+  const folder = useLinksStore((state) => state.folder)
   const tag = useLinksStore((state) => state.tag)
   const owner = useLinksStore((state) => state.owner)
   const revision = useLinksStore((state) => state.revision)
   const setDomain = useLinksStore((state) => state.setDomain)
+  const setFolder = useLinksStore((state) => state.setFolder)
   const setTag = useLinksStore((state) => state.setTag)
   const setOwner = useLinksStore((state) => state.setOwner)
 
@@ -49,6 +52,13 @@ export function LinksFilters({ enabled }: { enabled: boolean }) {
     queryFn: () => apiFetch<TagCount[]>('/api/link/tags'),
   })
 
+  const foldersQuery = useQuery({
+    enabled,
+    queryKey: ['link-folders', revision],
+    queryFn: () => apiFetch<LinkFolder[]>('/api/link/folders'),
+  })
+  const folders = foldersQuery.data ?? []
+
   const ownersQuery = useQuery({
     queryKey: ['link-owners', revision],
     enabled: enabled && showOwnerFilter,
@@ -58,6 +68,11 @@ export function LinksFilters({ enabled }: { enabled: boolean }) {
   useEffect(() => {
     if (tag && tagsQuery.data && !tagsQuery.data.some((item) => item.name === tag)) setTag('')
   }, [tag, tagsQuery.data, setTag])
+
+  useEffect(() => {
+    if (folder && foldersQuery.data && !foldersQuery.data.some((item) => item.name === folder))
+      setFolder('')
+  }, [folder, foldersQuery.data, setFolder])
 
   const ownerLabel = (email: string | null) => email ?? t('links.owner.unassigned')
   const selectedOwnerLabel = !owner
@@ -88,6 +103,35 @@ export function LinksFilters({ enabled }: { enabled: boolean }) {
           allLabel={t('links.filters.all_domains')}
           triggerClass="min-w-0 flex-1 md:w-48 md:flex-none"
         />
+
+        {folders.length || folder ? (
+          <Select
+            value={folder || ALL_FOLDERS_VALUE}
+            onValueChange={(next) =>
+              setFolder(typeof next === 'string' && next !== ALL_FOLDERS_VALUE ? next : '')
+            }
+          >
+            <SelectTrigger
+              className="min-w-0 flex-1 md:w-48 md:flex-none"
+              aria-label={t('links.folder.label')}
+            >
+              <SelectValue>
+                <span className="truncate">{folder || t('links.folder.all')}</span>
+              </SelectValue>
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value={ALL_FOLDERS_VALUE}>{t('links.folder.all')}</SelectItem>
+              {folders.map((item) => (
+                <SelectItem key={item.name} value={item.name}>
+                  <span className="flex w-full items-center justify-between gap-4">
+                    <span className="truncate">{item.name}</span>
+                    <span className="text-xs text-muted-foreground tabular-nums">{item.count}</span>
+                  </span>
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        ) : null}
 
         <Select
           value={tag || ALL_TAGS_VALUE}

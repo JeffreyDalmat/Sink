@@ -10,6 +10,7 @@ export const links = sqliteTable(
     id: text().notNull(),
     url: text().notNull(),
     domain: text(),
+    folder: text(),
     comment: text(),
     createdAt: integer('created_at').notNull(),
     updatedAt: integer('updated_at').notNull(),
@@ -37,6 +38,7 @@ export const links = sqliteTable(
     index('links_normalized_url_idx').on(table.normalizedUrl),
     index('links_id_idx').on(table.id),
     index('links_domain_idx').on(table.domain),
+    index('links_folder_idx').on(table.folder),
     index('links_owner_email_idx').on(table.ownerEmail),
   ],
 )
@@ -60,6 +62,15 @@ export const linkTags = sqliteTable(
     index('link_tags_tag_name_link_slug_idx').on(table.tagName, table.linkSlug),
   ],
 )
+
+export const utmTemplates = sqliteTable('utm_templates', {
+  name: text().primaryKey(),
+  source: text().notNull().default(''),
+  medium: text().notNull().default(''),
+  campaign: text().notNull().default(''),
+  term: text().notNull().default(''),
+  content: text().notNull().default(''),
+})
 
 export const linkTombstones = sqliteTable('link_tombstones', {
   slug: text().primaryKey(),

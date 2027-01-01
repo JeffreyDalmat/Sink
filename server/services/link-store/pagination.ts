@@ -12,6 +12,7 @@ export interface LinkPageFilters {
   status: LinkStatus
   tag?: string
   domain?: string
+  folder?: string
   owner?: string
 }
 
@@ -24,13 +25,14 @@ export function encodeLinkCursor(
   filters: LinkPageFilters,
   last: Required<LinkPagePosition>,
 ): string {
-  const { sort, tag, domain, owner, status } = filters
+  const { sort, tag, domain, folder, owner, status } = filters
   const json = JSON.stringify({
     sort,
     slug: last.slug,
     createdAt: last.createdAt,
     tag,
     domain,
+    folder,
     owner,
     status,
   })
@@ -54,11 +56,12 @@ function decodeLinkCursor(
     const decoded = JSON.parse(atob(cursor.slice(D1_CURSOR_PREFIX.length))) as Partial<
       LinkPageFilters & LinkPagePosition
     >
-    const { sort, tag, domain, owner, status } = filters
+    const { sort, tag, domain, folder, owner, status } = filters
     if (
       decoded.sort !== sort ||
       decoded.tag !== tag ||
       decoded.domain !== domain ||
+      decoded.folder !== folder ||
       decoded.owner !== owner ||
       decoded.status !== status ||
       typeof decoded.slug !== 'string'
