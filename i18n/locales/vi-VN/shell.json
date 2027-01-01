@@ -27,6 +27,7 @@
   "nav": {
     "links": "Liên kết",
     "analysis": "Phân tích",
+    "reports": "Báo cáo",
     "realtime": "Thời gian thực",
     "check": "Check",
     "migrate": "Nhập/Xuất"

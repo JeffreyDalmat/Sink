@@ -110,6 +110,25 @@
       "last_6h": "過去 6 時間",
       "last_12h": "過去 12 時間",
       "last_24h": "過去 24 時間"
+    },
+    "reports": {
+      "clicks": "クリック数",
+      "bookings": "予約数",
+      "rate": "予約率",
+      "by_link": "リンク別の結果",
+      "direct": "短縮リンクなし",
+      "last_12m": "過去12か月",
+      "all_time": "全期間",
+      "connect": "Cal.com を接続",
+      "connect_description": "予約のたびに Cal.com が Sink に通知し、どのリンクからの予約かを確認できます。",
+      "step_open": "Cal.com の設定で Webhooks を開き、Webhook を作成します。",
+      "step_paste": "下の URL とシークレットを貼り付けます。",
+      "step_events": "予約の作成、日程変更、キャンセルのイベントを選択して保存します。",
+      "url": "Webhook の URL（Subscriber URL）",
+      "secret": "シークレット",
+      "copy": "コピー",
+      "copy_failed": "コピーに失敗しました",
+      "note": "日付は UTC です。ボットとキャンセルされた予約は含まれません。"
     }
   }
 }

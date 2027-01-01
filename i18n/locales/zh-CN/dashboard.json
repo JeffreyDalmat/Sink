@@ -110,6 +110,25 @@
       "last_6h": "最近6小时",
       "last_12h": "最近12小时",
       "last_24h": "最近24小时"
+    },
+    "reports": {
+      "clicks": "点击数",
+      "bookings": "预约数",
+      "rate": "预约率",
+      "by_link": "各链接结果",
+      "direct": "无短链接",
+      "last_12m": "最近 12 个月",
+      "all_time": "全部时间",
+      "connect": "连接 Cal.com",
+      "connect_description": "每次有新预约时，Cal.com 会通知 Sink，方便您查看预约来自哪个链接。",
+      "step_open": "在 Cal.com 中打开设置，进入 Webhooks，创建一个 Webhook。",
+      "step_paste": "粘贴下方的地址和密钥。",
+      "step_events": "选择预约创建、改期和取消事件，然后保存。",
+      "url": "Webhook 地址（Subscriber URL）",
+      "secret": "密钥",
+      "copy": "复制",
+      "copy_failed": "复制失败",
+      "note": "日期为 UTC。不统计机器人和已取消的预约。"
     }
   }
 }

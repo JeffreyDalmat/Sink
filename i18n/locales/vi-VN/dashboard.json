@@ -110,6 +110,25 @@
       "last_6h": "6 giờ qua",
       "last_12h": "12 giờ qua",
       "last_24h": "24 giờ qua"
+    },
+    "reports": {
+      "clicks": "Lượt nhấp",
+      "bookings": "Lượt đặt lịch",
+      "rate": "Tỷ lệ đặt lịch",
+      "by_link": "Kết quả theo liên kết",
+      "direct": "Không có liên kết rút gọn",
+      "last_12m": "12 tháng qua",
+      "all_time": "Toàn bộ thời gian",
+      "connect": "Kết nối Cal.com",
+      "connect_description": "Cal.com báo cho Sink mỗi lượt đặt lịch để bạn biết lượt đó đến từ liên kết nào.",
+      "step_open": "Trong Cal.com, mở phần cài đặt, chọn Webhooks rồi tạo webhook.",
+      "step_paste": "Dán địa chỉ và mã bí mật bên dưới.",
+      "step_events": "Chọn các sự kiện đặt lịch được tạo, đổi lịch và hủy, rồi lưu.",
+      "url": "Địa chỉ webhook (Subscriber URL)",
+      "secret": "Mã bí mật",
+      "copy": "Sao chép",
+      "copy_failed": "Sao chép thất bại",
+      "note": "Ngày tính theo UTC. Không tính bot và lượt đặt lịch đã hủy."
     }
   }
 }

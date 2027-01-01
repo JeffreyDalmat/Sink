@@ -27,6 +27,7 @@ import { isSocialBot } from '../services/analytics/traffic'
 import { proxyLinkRequest } from '../services/link-proxy'
 import { getLink } from '../services/link-store'
 import { getCloudflareContext } from '../utils/bindings'
+import { tagConversionTarget } from '../utils/conversion-target'
 import { verifyLinkPassword } from '../utils/link-password'
 import { type RedirectLocale, resolveRedirectLocale } from '../utils/redirect-i18n'
 import {
@@ -232,7 +233,11 @@ function deliverLinkResponse(
   }
 
   if (runtimeConfig.redirectNoStore) setHeader(event, 'Cache-Control', 'no-store')
-  return sendRedirect(event, finalTargetUrl, runtimeConfig.redirectStatusCode)
+  return sendRedirect(
+    event,
+    tagConversionTarget(finalTargetUrl, link.slug, runtimeConfig.conversionHosts),
+    runtimeConfig.redirectStatusCode,
+  )
 }
 
 export default defineMiddleware(async (event) => {

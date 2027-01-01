@@ -10,7 +10,8 @@ import {
 import { timingSafeStringEqual } from '../utils/link-password'
 import { isAdmin } from '../utils/ownership'
 
-const ADMIN_ONLY_ROUTES = /^\/api\/(?:backup|link\/migration\/run|link\/owner|link\/owners)\/?$/
+const ADMIN_ONLY_ROUTES =
+  /^\/api\/(?:backup|reports(?:\/cal)?|link\/migration\/run|link\/owner|link\/owners)\/?$/
 
 export default defineMiddleware(async (event) => {
   const pathname = event.url.pathname
@@ -19,6 +20,9 @@ export default defineMiddleware(async (event) => {
   // Public read-only runtime configuration endpoint for the SPA frontend.
   if ((event.req.method === 'GET' || event.req.method === 'HEAD') && pathname === '/api/config')
     return
+
+  // Cal.com signs its requests, and the handler verifies the signature.
+  if (event.req.method === 'POST' && pathname === '/api/webhooks/cal') return
 
   const token = getHeader(event, 'Authorization')?.replace(/^Bearer\s+/, '')
   const expectedToken = getRuntimeConfig(event).siteToken

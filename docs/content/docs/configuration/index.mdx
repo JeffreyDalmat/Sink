@@ -76,6 +76,7 @@ Set in **Settings → Build → Variables and secrets** (forwarded automatically
 | `SINK_CF_ACCESS_TEAM_DOMAIN` + `SINK_CF_ACCESS_AUD` | Build → Worker vars     | Enable [Cloudflare Access](/configuration/cloudflare-access) login |
 | `SINK_ADMIN_EMAILS`                                 | Build → Worker vars     | Comma-separated Cloudflare Access emails granted admin permissions |
 | `SINK_SAFE_BROWSING_DOH`                            | Build → Worker vars     | DNS-over-HTTPS endpoint for automatic unsafe-domain checks         |
+| `SINK_CONVERSION_HOSTS`                             | Build → Worker vars     | Sites that receive `via=<slug>` to attribute bookings              |
 | `SINK_WEBHOOK_URL`                                  | Build → Worker vars     | HTTP(S) endpoint for [click webhooks](/configuration/webhooks)     |
 | `SINK_WEBHOOK_SECRET`                               | Worker runtime (secret) | Optional webhook signing secret starting with `whsec_`             |
 

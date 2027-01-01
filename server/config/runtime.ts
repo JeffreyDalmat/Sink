@@ -40,6 +40,7 @@ export interface ServerRuntimeConfig {
   expiredLinkRetentionDays: string
   notFoundRedirect: string
   safeBrowsingDoh: string
+  conversionHosts: string
   webhookUrl: string
   webhookSecret: string
   public: PublicRuntimeConfig
@@ -181,6 +182,7 @@ export function getRuntimeConfigFromEnv(rawEnv?: unknown): ServerRuntimeConfig {
     expiredLinkRetentionDays: readString(env, keysFor('EXPIRED_LINK_RETENTION_DAYS')),
     notFoundRedirect: readString(env, keysFor('NOT_FOUND_REDIRECT')),
     safeBrowsingDoh: readString(env, keysFor('SAFE_BROWSING_DOH')),
+    conversionHosts: readString(env, keysFor('CONVERSION_HOSTS'), 'jeffwie.com'),
     webhookUrl: readString(env, keysFor('WEBHOOK_URL')),
     webhookSecret: readString(env, keysFor('WEBHOOK_SECRET')),
     public: publicConfig,
