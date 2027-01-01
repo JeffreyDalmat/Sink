@@ -42,6 +42,7 @@ import { useAuthStore } from '@/stores/useAuthStore'
 import { useRuntimeConfigStore } from '@/stores/useRuntimeConfigStore'
 import type { DashboardLink } from '@/types/dashboard-links'
 
+import { FolderInput } from '../FolderInput'
 import { LinkAccessFields } from './LinkAccessFields'
 import { LinkDeviceRedirectSection } from './LinkDeviceRedirectSection'
 import { createGeoRow, type LinkEditorFormValues, useLinkEditorForm } from './LinkEditorShared'
@@ -506,6 +507,21 @@ export function LinkEditorForm({
                   </Field>
                 )
               }}
+            </form.Field>
+
+            <form.Field name="folder">
+              {(field) => (
+                <Field>
+                  <FieldLabel htmlFor={`${formId}-${field.name}`}>
+                    {t('links.folder.label')}
+                  </FieldLabel>
+                  <FolderInput
+                    id={`${formId}-${field.name}`}
+                    value={field.state.value}
+                    onChange={field.handleChange}
+                  />
+                </Field>
+              )}
             </form.Field>
 
             <form.Field name="tags">

@@ -224,6 +224,14 @@
       "deleting": "Excluindo {completed}/{total}…",
       "delete_success": "{count} links excluídos",
       "delete_partial": "{deleted} links excluídos, {failed} falharam."
+    },
+    "folder": {
+      "label": "Pasta",
+      "all": "Todas as pastas",
+      "placeholder": "Escolha uma pasta ou digite um novo nome",
+      "move": "Mover para a pasta",
+      "move_description": "Deixe o nome vazio para tirar os links da pasta.",
+      "moved": "{count} links movidos"
     }
   }
 }

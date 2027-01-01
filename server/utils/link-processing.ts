@@ -125,6 +125,9 @@ function mergeEditableLink(existingLink: Link, link: EditLink): Link {
     if (link[field] === undefined) delete newLink[field]
   }
 
+  // An absent folder keeps the stored one, so clients that predate folders do not unfile links.
+  if (!newLink.folder) delete newLink.folder
+
   return newLink
 }
 

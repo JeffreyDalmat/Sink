@@ -17,12 +17,14 @@ interface LinksState {
   sort: LinkSortBy
   tag: string
   domain: string
+  folder: string
   owner: string
   revision: number
   setStatus: (status: DashboardLinkStatus) => void
   setSort: (sort: LinkSortBy) => void
   setTag: (tag: string) => void
   setDomain: (domain: string) => void
+  setFolder: (folder: string) => void
   setOwner: (owner: string) => void
   resetFilters: () => void
   syncFromQuery: (state: {
@@ -30,6 +32,7 @@ interface LinksState {
     sort: LinkSortBy
     tag?: string
     domain?: string
+    folder?: string
     owner?: string
   }) => void
   notifyLinkUpdate: (link: DashboardLink, type: LinkUpdateType) => void
@@ -41,6 +44,7 @@ export const useLinksStore = create<LinksState>((set) => ({
   sort: 'newest',
   tag: '',
   domain: '',
+  folder: '',
   owner: '',
   revision: 0,
 
@@ -48,8 +52,9 @@ export const useLinksStore = create<LinksState>((set) => ({
   setSort: (sort) => set({ sort }),
   setTag: (tag) => set({ tag }),
   setDomain: (domain) => set({ domain }),
+  setFolder: (folder) => set({ folder }),
   setOwner: (owner) => set({ owner }),
-  resetFilters: () => set({ tag: '', domain: '', owner: '' }),
+  resetFilters: () => set({ tag: '', domain: '', folder: '', owner: '' }),
 
   syncFromQuery(next) {
     set({
@@ -57,6 +62,7 @@ export const useLinksStore = create<LinksState>((set) => ({
       sort: next.sort,
       tag: next.tag ?? '',
       domain: next.domain ?? '',
+      folder: next.folder ?? '',
       owner: next.owner ?? '',
     })
   },

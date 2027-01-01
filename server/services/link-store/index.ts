@@ -24,9 +24,11 @@ export {
   d1GetLinkOwner as getLinkOwner,
   d1GetLinkWithMetadata as getLinkWithMetadata,
   d1IterateAllLinks as iterateAllAuthoritativeLinks,
+  d1ListFolders as listFolders,
   d1ListLinks as listLinks,
   d1ListOwners as listOwners,
   d1ListTags as listTags,
+  d1MoveLinks as moveLinks,
   d1SearchLinks as searchLinks,
   d1SetLinkOwner as setLinkOwner,
 } from './d1'

@@ -88,6 +88,7 @@ export function useDashboardLinksRouteState() {
   const sort = useLinksStore((state) => state.sort)
   const tag = useLinksStore((state) => state.tag)
   const domain = useLinksStore((state) => state.domain)
+  const folder = useLinksStore((state) => state.folder)
   const owner = useLinksStore((state) => state.owner)
 
   useSyncRouteQuery({
@@ -100,10 +101,11 @@ export function useDashboardLinksRouteState() {
         sort: state.sort,
         tag: state.tag || undefined,
         domain: state.domain || undefined,
+        folder: state.folder || undefined,
         owner: state.owner || undefined,
       })
     },
-    deps: [status, sort, tag, domain, owner],
+    deps: [status, sort, tag, domain, folder, owner],
   })
 }
 

@@ -1,4 +1,4 @@
-import { AlertCircle, CheckSquare, Inbox, LoaderCircle, Trash2 } from 'lucide-react'
+import { AlertCircle, CheckSquare, FolderInput, Inbox, LoaderCircle, Trash2 } from 'lucide-react'
 import { useCallback, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -12,6 +12,7 @@ import { useLinksStore } from '@/stores/useLinksStore'
 import { DeleteLinkDialog } from './DeleteLinkDialog'
 import { LinkCard } from './LinkCard'
 import { LinkSkeleton } from './LinkSkeleton'
+import { MoveLinksModal } from './MoveLinksModal'
 import { type LinkFeedFilters, useLinksFeed } from './use-links-feed'
 
 export function LinksListSkeleton() {
@@ -35,9 +36,10 @@ export function LinksList() {
   const sort = useLinksStore((state) => state.sort)
   const tag = useLinksStore((state) => state.tag)
   const domain = useLinksStore((state) => state.domain)
+  const folder = useLinksStore((state) => state.folder)
   const owner = useLinksStore((state) => state.owner)
-  const filters: LinkFeedFilters = { status, sort, tag, domain, owner }
-  const filterKey = `${status}|${sort}|${tag}|${domain}|${owner}`
+  const filters: LinkFeedFilters = { status, sort, tag, domain, folder, owner }
+  const filterKey = `${status}|${sort}|${tag}|${domain}|${folder}|${owner}`
   return <FilteredLinks key={filterKey} filters={filters} />
 }
 
@@ -50,6 +52,7 @@ function FilteredLinks({ filters }: { filters: LinkFeedFilters }) {
   const [selectedSlugs, setSelectedSlugs] = useState<Set<string> | null>(null)
   const selectionMode = selectedSlugs !== null
   const [batchDeleteOpen, setBatchDeleteOpen] = useState(false)
+  const [moveOpen, setMoveOpen] = useState(false)
 
   const toggleSelectSlug = useCallback((slug: string) => {
     setSelectedSlugs((prev) => {
@@ -89,15 +92,26 @@ function FilteredLinks({ filters }: { filters: LinkFeedFilters }) {
                   {allSelected ? t('dashboard.clear_selection') : t('links.batch.select_loaded')}
                 </Button>
                 {selectedLinks.length > 0 ? (
-                  <Button
-                    type="button"
-                    variant="destructive"
-                    size="xs"
-                    onClick={() => setBatchDeleteOpen(true)}
-                  >
-                    <Trash2 aria-hidden="true" className="size-3.5" />
-                    {t('links.batch.delete_selected')}
-                  </Button>
+                  <>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="xs"
+                      onClick={() => setMoveOpen(true)}
+                    >
+                      <FolderInput aria-hidden="true" className="size-3.5" />
+                      {t('links.folder.move')}
+                    </Button>
+                    <Button
+                      type="button"
+                      variant="destructive"
+                      size="xs"
+                      onClick={() => setBatchDeleteOpen(true)}
+                    >
+                      <Trash2 aria-hidden="true" className="size-3.5" />
+                      {t('links.batch.delete_selected')}
+                    </Button>
+                  </>
                 ) : null}
               </div>
             ) : null}
@@ -169,6 +183,12 @@ function FilteredLinks({ filters }: { filters: LinkFeedFilters }) {
           </AlertDescription>
         </Alert>
       ) : null}
+      <MoveLinksModal
+        open={moveOpen}
+        onOpenChange={setMoveOpen}
+        links={selectedLinks}
+        onMoved={() => setSelectedSlugs(null)}
+      />
       <DeleteLinkDialog
         open={batchDeleteOpen}
         onOpenChange={setBatchDeleteOpen}

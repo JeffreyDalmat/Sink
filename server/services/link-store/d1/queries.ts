@@ -1,9 +1,20 @@
-import { and, asc, count, eq, getTableColumns, gt, inArray, type SQL, sql } from 'drizzle-orm'
+import {
+  and,
+  asc,
+  count,
+  eq,
+  getTableColumns,
+  gt,
+  inArray,
+  isNotNull,
+  type SQL,
+  sql,
+} from 'drizzle-orm'
 import { drizzle } from 'drizzle-orm/d1'
 import type { H3Event } from 'nitro/h3'
 
 import type { Link } from '#shared/schemas/link'
-import type { LinkOwner, LinkSearchItem, LinkSortBy } from '#shared/types/link'
+import type { LinkFolder, LinkOwner, LinkSearchItem, LinkSortBy } from '#shared/types/link'
 
 import { links, linkTags, tags } from '../../../database/schema'
 import { getRequestDrizzle, requireD1Database } from '../../../utils/bindings'
@@ -22,7 +33,10 @@ import {
 } from './filters'
 import { addTagsToLinksFromDatabase, type LinkDatabase, linkTagsColumn, rowToLink } from './rows'
 
-interface ListLinksOptions extends Pick<LinkFilterOptions, 'tag' | 'domain' | 'owner' | 'status'> {
+interface ListLinksOptions extends Pick<
+  LinkFilterOptions,
+  'tag' | 'domain' | 'folder' | 'owner' | 'status'
+> {
   limit: number
   cursor?: string
   sort?: LinkSortBy
@@ -222,6 +236,15 @@ export async function d1ListTags(event: H3Event): Promise<{ name: string; count:
     .where(ownerCondition(getOwnerScope(event)))
     .groupBy(tags.name)
     .orderBy(asc(tags.name))
+}
+
+export async function d1ListFolders(event: H3Event): Promise<LinkFolder[]> {
+  return getRequestDrizzle(event)
+    .select({ name: sql<string>`${links.folder}`, count: count() })
+    .from(links)
+    .where(and(isNotNull(links.folder), ownerCondition(getOwnerScope(event))))
+    .groupBy(links.folder)
+    .orderBy(asc(links.folder))
 }
 
 /** Distinct owners with link counts, including an unassigned (null-owner) bucket. Admin-only; callers must gate access. */

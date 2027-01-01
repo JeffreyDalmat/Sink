@@ -224,6 +224,14 @@
       "deleting": "Lösche {completed}/{total}…",
       "delete_success": "{count} Links gelöscht",
       "delete_partial": "{deleted} Links gelöscht, {failed} fehlgeschlagen."
+    },
+    "folder": {
+      "label": "Ordner",
+      "all": "Alle Ordner",
+      "placeholder": "Ordner wählen oder neuen Namen eingeben",
+      "move": "In Ordner verschieben",
+      "move_description": "Lassen Sie den Namen leer, um die Links aus ihrem Ordner zu entfernen.",
+      "moved": "{count} Links verschoben"
     }
   }
 }

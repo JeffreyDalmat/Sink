@@ -58,6 +58,7 @@ export function createLinkFormInitialValues(
     url: link.url ?? '',
     slug: link.slug ?? '',
     domain: link.domain ?? '',
+    folder: link.folder ?? '',
     comment: link.comment ?? '',
     tags: link.tags ?? [],
     expiration: link.expiration ? unix2date(link.expiration) : undefined,
@@ -117,6 +118,7 @@ export function normalizeLinkFormSubmitPayload(
     url: value.url,
     slug: value.slug,
     domain: value.domain || undefined,
+    folder: isEdit ? value.folder.trim() : value.folder.trim() || undefined,
     comment: value.comment || undefined,
     tags: value.tags,
     expiration: value.duration

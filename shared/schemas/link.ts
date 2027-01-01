@@ -126,6 +126,8 @@ const DomainSchema = z
   .max(255)
   .refine((value) => Boolean(normalizeDomain(value)), 'Domain format is invalid')
 
+const FolderNameSchema = z.string().trim().max(64)
+
 const TimestampSchema = z.number().int().safe()
 const ExpirationSchema = TimestampSchema.refine(
   (expiration) => expiration > Math.floor(Date.now() / 1000),
@@ -141,6 +143,9 @@ export const LinkFieldsSchema = z.object({
   slug: SlugSchema.describe('The slug identifying the short link.'),
   domain: DomainSchema.optional().describe(
     'Restrict the short link to a specific domain (host). Leave unset to serve on all domains.',
+  ),
+  folder: FolderNameSchema.optional().describe(
+    'Folder the link is filed in. On edit, an empty string clears it; omitting keeps the stored one.',
   ),
   comment: z.string().trim().max(2048).optional().describe('Optional internal note.'),
   expiration: ExpirationSchema.optional().describe('Unix seconds. Must be in the future.'),
@@ -283,6 +288,7 @@ export const LinkFilterQuerySchema = z.object({
     .describe('Target URL matched exactly.'),
   tag: LinkTagFilterSchema.optional(),
   domain: DomainSchema.optional().describe('Exact domain filter (host).'),
+  folder: FolderNameSchema.min(1).optional().describe('Exact folder filter.'),
   owner: LinkOwnerFilterSchema.optional(),
   status: LinkStatusFilterSchema,
 })
@@ -299,6 +305,7 @@ export const ExactUrlSearchSchema = SearchLinksQuerySchema.pick({ url: true, lim
 export const ListLinksQuerySchema = LinkFilterQuerySchema.pick({
   tag: true,
   domain: true,
+  folder: true,
   owner: true,
   status: true,
 }).extend({
@@ -323,6 +330,12 @@ export const DeleteLinkSchema = z.object({
     .optional()
     .default(false)
     .describe('Also delete uploaded R2 images under this slug.'),
+})
+
+/** POST /api/link/folder body: files several links at once, or unfiles them with an empty name. */
+export const MoveLinksSchema = z.object({
+  slugs: z.array(SlugSchema).min(1).max(1000),
+  folder: FolderNameSchema,
 })
 
 export const SetLinkOwnerSchema = z.object({

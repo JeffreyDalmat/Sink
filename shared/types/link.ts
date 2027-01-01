@@ -39,6 +39,11 @@ export type LinkStatus = 'active' | 'expired' | 'all'
 /** Sentinel owner filter value meaning "links with no owner", admin-only. */
 export const UNASSIGNED_OWNER = '__unassigned__'
 
+export interface LinkFolder {
+  name: string
+  count: number
+}
+
 export interface LinkOwner {
   email: string | null
   count: number

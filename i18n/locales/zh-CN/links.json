@@ -224,6 +224,14 @@
       "deleting": "正在删除 {completed}/{total}…",
       "delete_success": "已删除 {count} 条短链",
       "delete_partial": "已删除 {deleted} 条短链，{failed} 条失败。"
+    },
+    "folder": {
+      "label": "文件夹",
+      "all": "所有文件夹",
+      "placeholder": "选择文件夹或输入新名称",
+      "move": "移动到文件夹",
+      "move_description": "名称留空可将链接移出文件夹。",
+      "moved": "已移动 {count} 个链接"
     }
   }
 }

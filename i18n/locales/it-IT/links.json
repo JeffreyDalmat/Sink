@@ -224,6 +224,14 @@
       "deleting": "Eliminazione {completed}/{total}…",
       "delete_success": "{count} link eliminati",
       "delete_partial": "{deleted} link eliminati, {failed} non riusciti."
+    },
+    "folder": {
+      "label": "Cartella",
+      "all": "Tutte le cartelle",
+      "placeholder": "Scegli una cartella o scrivi un nuovo nome",
+      "move": "Sposta nella cartella",
+      "move_description": "Lascia vuoto il nome per togliere i link dalla cartella.",
+      "moved": "{count} link spostati"
     }
   }
 }

@@ -224,6 +224,14 @@
       "deleting": "Menghapus {completed}/{total}…",
       "delete_success": "{count} tautan dihapus",
       "delete_partial": "{deleted} tautan dihapus, {failed} gagal."
+    },
+    "folder": {
+      "label": "Folder",
+      "all": "Semua folder",
+      "placeholder": "Pilih folder atau ketik nama baru",
+      "move": "Pindahkan ke folder",
+      "move_description": "Kosongkan nama untuk mengeluarkan tautan dari foldernya.",
+      "moved": "{count} tautan dipindahkan"
     }
   }
 }

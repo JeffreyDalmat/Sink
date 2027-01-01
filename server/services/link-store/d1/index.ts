@@ -1,6 +1,7 @@
 export {
   d1CountLinks,
   d1IterateAllLinks,
+  d1ListFolders,
   d1ListLinks,
   d1ListOwners,
   d1ListTags,
@@ -18,6 +19,7 @@ export {
   d1CreateLink,
   d1CreateLinks,
   d1DeleteLink,
+  d1MoveLinks,
   d1SetLinkOwner,
   d1UpdateLink,
   type ExpectedLinkVersion,

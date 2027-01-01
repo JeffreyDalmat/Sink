@@ -224,6 +224,14 @@
       "deleting": "正在刪除 {completed}/{total}…",
       "delete_success": "已刪除 {count} 條短網址",
       "delete_partial": "已刪除 {deleted} 條短網址，{failed} 條失敗。"
+    },
+    "folder": {
+      "label": "資料夾",
+      "all": "所有資料夾",
+      "placeholder": "選擇資料夾或輸入新名稱",
+      "move": "移至資料夾",
+      "move_description": "名稱留空可將連結移出資料夾。",
+      "moved": "已移動 {count} 個連結"
     }
   }
 }

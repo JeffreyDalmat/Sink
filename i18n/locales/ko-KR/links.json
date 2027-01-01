@@ -224,6 +224,14 @@
       "deleting": "삭제 중 {completed}/{total}…",
       "delete_success": "링크 {count}개를 삭제했습니다",
       "delete_partial": "{deleted}개 삭제됨, {failed}개 실패."
+    },
+    "folder": {
+      "label": "폴더",
+      "all": "모든 폴더",
+      "placeholder": "폴더를 선택하거나 새 이름 입력",
+      "move": "폴더로 이동",
+      "move_description": "이름을 비워 두면 링크를 폴더에서 뺍니다.",
+      "moved": "링크 {count}개를 이동했습니다"
     }
   }
 }

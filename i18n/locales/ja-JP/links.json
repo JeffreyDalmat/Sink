@@ -224,6 +224,14 @@
       "deleting": "削除中 {completed}/{total}…",
       "delete_success": "{count} 件のリンクを削除しました",
       "delete_partial": "{deleted} 件削除、{failed} 件失敗しました。"
+    },
+    "folder": {
+      "label": "フォルダー",
+      "all": "すべてのフォルダー",
+      "placeholder": "フォルダーを選択するか新しい名前を入力",
+      "move": "フォルダーに移動",
+      "move_description": "名前を空にすると、リンクをフォルダーから外します。",
+      "moved": "{count} 件のリンクを移動しました"
     }
   }
 }

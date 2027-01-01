@@ -224,6 +224,14 @@
       "deleting": "Đang xóa {completed}/{total}…",
       "delete_success": "Đã xóa {count} liên kết",
       "delete_partial": "Đã xóa {deleted} liên kết, {failed} thất bại."
+    },
+    "folder": {
+      "label": "Thư mục",
+      "all": "Tất cả thư mục",
+      "placeholder": "Chọn thư mục hoặc nhập tên mới",
+      "move": "Chuyển vào thư mục",
+      "move_description": "Để trống tên để đưa liên kết ra khỏi thư mục.",
+      "moved": "Đã chuyển {count} liên kết"
     }
   }
 }

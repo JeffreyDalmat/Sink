@@ -26,6 +26,7 @@ describe('link form values', () => {
       url: '',
       slug: '',
       domain: '',
+      folder: '',
       comment: '',
       tags: [],
       expiration: undefined,
